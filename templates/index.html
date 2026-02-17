@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block body %}
+<div class="page">
+    <!-- Tomou as redias  -->
+    <div class="container"> 
+    <div class="tabs">
+        <button class="tab active" data-tab="youtube">Youtube</button>
+        <button class="tab" data-tab="instagram">Instagram</button>
+        <button class="tab" data-tab="tiktok">Tiktok</button>
+    </div>  
+
+    <div class="icons">
+        <img 
+            id="platformIcon"
+            class="fade show"
+            src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg"  
+            alt="Youtube">
+        <span class="cloud">⬇</span>
+    </div>
+
+    <h1 id="mainTitle" class="fade show">Baixar Vídeos do Youtube Grates</h1>
+   
+    <p class="subtitle fade show" id="subtitleText">  
+       <samp class="todo_text"> Cole uma<samp class="url"> URL do Youtube </samp> para baixar o <samp class="engroca">Vídeo</samp>⬇</samp>
+    </p>
+
+    <p id="devMessage">
+        ⚠️ Download para esta plataforma está em desenvolvimento
+    </p> <br>
+    <div class="download-box">
+        <input
+            type="text"
+            id="videoUrl"
+            placeholder="https://www.youtube.com/watch?v=..."
+            >
+    </div>
+
+    
+    <button class="buscaa" id="btnBuscar" onclick="BuscarInfoServidor()">
+        Buscar Vídeo
+    </button>
+
+
+     <div id="videoInfo">
+        <img src="" alt="" id="thumb">
+        <h3 id="titulo"></h3>
+
+        <select  id="qualidade">    
+            <option value="">Seleciona a qualidade</option>
+        </select>
+        
+
+        <button onclick="baixarComQualidade()">
+            ⬇️ Baixar Com Qualidade
+        </button>
+    
+        <button id="btnCancelar"
+                onclick="cancelarDownload()"
+                disabled>
+            
+           ❌ Cancelar Download
+        </button>   
+    </div>
+
+        <br> 
+            
+        <p id="status"></p>
+        
+        <br> <br>
+        <p class="warning">
+        <a href="#" style="color: red;"> Certifique-se de não violar os direitos de terceiros com os arquivos baixados.</a>
+        </p>
+ </div>
+
+</div>
+
+{% endblock %}
